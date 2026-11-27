@@ -8,9 +8,6 @@ The pipeline follows the medallion architecture:
 - Silver: cleaning, transformation, enrichment, and calculated columns,
 - Gold: analytical views, KPIs, functions, and reportings.
 
-Addition :
-- Bonus: reusable pyspark pipeline
-
 
 ## Project Structure
 ```text
@@ -26,8 +23,6 @@ lufthansa-de-exercise/
 │   ├── bronze/
 │   ├── silver/
 │   └── gold/
-├── delta_bonus/
-│   └── processed/
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -56,7 +51,6 @@ The notebooks must be run at this order:
 01_bronze_ingestion.ipynb
 02_silver_transformation.ipynb
 03_gold_analytics.ipynb
-04_bonus_pipeline.ipynb
 
 
 ## Raw Data
@@ -115,16 +109,6 @@ Insights regarding customer state:
 Insights regarding seller delivery: 
 Fastest seller with at least 20 orders: 41c2bad7229b0c25e6becf179ebf63ff at 4.5 days.
 Slowest seller with at least 20 orders: 66e0557ecc2b4dbea057e93f215f68d8 at 31.63 days.
-
-
-## Reusable Pipeline
-
-- csv and delta loading,
-- handling null values and deduplication,
-- apply transformations through F.col(), F.expr(), and F.when(),
-- perform running totals and rolling averages using Window.partitionBy().orderBy(),
-- timestamp parsing using  F.to_timestamp() before extracting year, month, and day.
-- write partitioned Delta Tables in regards to the derived columns.
 
 
 ## Before insatalling packages
